@@ -1,4 +1,5 @@
 ﻿using Aufgabe_DTO.Person;
+using Aufgabe_WinForm.Helper;
 using Aufgabe_WinForm.Services.IServices;
 
 namespace Aufgabe_WinForm.Controller
@@ -18,6 +19,11 @@ namespace Aufgabe_WinForm.Controller
             {
                 return await _personenService.GetPersonenAsync<List<PersonPartialDTO>>();
             }
+            catch (HttpRequestException ex)
+            {
+                ErrorMessageHelper.ShowErrorMessage(ex.Message);
+                return null;
+            }
             catch (Exception ex)
             {
                 Console.WriteLine($"Unexpected Error: {ex.Message}");
@@ -30,6 +36,14 @@ namespace Aufgabe_WinForm.Controller
             try
             {
                 return await _personenService.GetPersonenByNameAsync<List<PersonPartialDTO>>(name);
+            }
+            catch (HttpRequestException ex)
+            {
+                if(ex.StatusCode != System.Net.HttpStatusCode.NotFound)
+                {
+                    ErrorMessageHelper.ShowErrorMessage(ex.Message);
+                }
+                return null;
             }
             catch (Exception ex)
             {
@@ -44,6 +58,11 @@ namespace Aufgabe_WinForm.Controller
             {
                 return await _personenService.GetPersonByIdAsync<PersonCompleteDTO>(id);
             }
+            catch (HttpRequestException ex)
+            {
+                ErrorMessageHelper.ShowErrorMessage(ex.Message);
+                return null;
+            }
             catch (Exception ex)
             {
                 Console.WriteLine($"Unexpected Error: {ex.Message}");
@@ -56,6 +75,11 @@ namespace Aufgabe_WinForm.Controller
             try
             {
                 return await _personenService.UpdatePersonNameAsync<PersonCompleteDTO>(personUpdateNameDTO);
+            }
+            catch (HttpRequestException ex)
+            {
+                ErrorMessageHelper.ShowErrorMessage(ex.Message);
+                return null;
             }
             catch (Exception ex)
             {

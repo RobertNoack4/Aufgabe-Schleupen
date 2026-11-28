@@ -13,29 +13,28 @@ namespace Aufgabe_WinForm.Services
 
         public async Task<T?> SendAsync<T>(ApiRequest request)
         {
-            try
+            var client = _httpClient;
+            var message = new HttpRequestMessage
             {
-                var client = _httpClient;
-                var message = new HttpRequestMessage
-                {
-                    RequestUri = new Uri(request.Url, UriKind.Relative),
-                    Method = GetHttpMethod(request.ApiType)
-                };
+                RequestUri = new Uri(request.Url, UriKind.Relative),
+                Method = GetHttpMethod(request.ApiType)
+            };
 
-                if (request.Data != null)
-                {
-                    message.Content = JsonContent.Create(request.Data);
-                }
-
-                var response = await client.SendAsync(message);
-
-                return await response.Content.ReadFromJsonAsync<T>();
-            }
-            catch (Exception ex)
+            if (request.Data != null)
             {
-                Console.WriteLine($"Unexpected Error: {ex.Message}");
-                return default;
+                message.Content = JsonContent.Create(request.Data);
             }
+
+            var response = await client.SendAsync(message);
+
+            if(!response.IsSuccessStatusCode)
+            {
+                var errorMessage = await response.Content.ReadAsStringAsync();
+
+                throw new HttpRequestException(errorMessage, null, response.StatusCode);
+            }
+
+            return await response.Content.ReadFromJsonAsync<T>();
         }
 
         private static HttpMethod GetHttpMethod(ApiType.ApiTypeEnum apiType)

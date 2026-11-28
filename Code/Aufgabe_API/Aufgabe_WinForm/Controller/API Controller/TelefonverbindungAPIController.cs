@@ -1,4 +1,5 @@
 ﻿using Aufgabe_DTO.TelefonVerbindung;
+using Aufgabe_WinForm.Helper;
 using Aufgabe_WinForm.Services.IServices;
 
 namespace Aufgabe_WinForm.Controller.API_Controller
@@ -18,6 +19,11 @@ namespace Aufgabe_WinForm.Controller.API_Controller
             {
                 return await _telefonverbindungsService.GetTelefonverbindungenByPersonID<List<TelefonverbindungDTO>>(personID);
             }
+            catch (HttpRequestException ex)
+            {
+                ErrorMessageHelper.ShowErrorMessage(ex.Message);
+                return null;
+            }
             catch (Exception ex)
             {
                 Console.WriteLine($"Unexpected Error: {ex.Message}");
@@ -31,6 +37,11 @@ namespace Aufgabe_WinForm.Controller.API_Controller
             {
                 return await _telefonverbindungsService.CreateTelefonverbindung<TelefonverbindungDTO>(telefonverbindungCreateDTO);
             }
+            catch (HttpRequestException ex)
+            {
+                ErrorMessageHelper.ShowErrorMessage(ex.Message);
+                return null;
+            }
             catch (Exception ex)
             {
                 Console.WriteLine($"Unexpected Error: {ex.Message}");
@@ -43,6 +54,11 @@ namespace Aufgabe_WinForm.Controller.API_Controller
             try
             {
                 return await _telefonverbindungsService.DeleteTelefonverbindung<object>(id);
+            }
+            catch (HttpRequestException ex)
+            {
+                ErrorMessageHelper.ShowErrorMessage(ex.Message);
+                return null;
             }
             catch (Exception ex)
             {
