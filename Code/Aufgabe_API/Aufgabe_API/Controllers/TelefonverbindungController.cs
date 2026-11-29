@@ -81,7 +81,7 @@ namespace Aufgabe_API.Controllers
 
                 var telefonVerbindungDTO = _mapper.Map<TelefonverbindungDTO>(telefonverbindung);
 
-                return Ok(telefonVerbindungDTO);
+                return CreatedAtAction(nameof(CreateTelefonverbindung), telefonVerbindungDTO);
             }
             catch (Exception ex)
             {

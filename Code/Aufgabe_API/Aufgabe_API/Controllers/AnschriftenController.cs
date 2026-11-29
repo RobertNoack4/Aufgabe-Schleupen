@@ -86,7 +86,7 @@ namespace Aufgabe_API.Controllers
                 var person = await _dbContext.Personen.FirstOrDefaultAsync(x => x.PersonID == personID);
                 if (person == null)
                 {
-                    return NotFound($"Es konnte keine Person mit der ID {id} gefunden werden");
+                    return NotFound($"Es konnte keine Person mit der ID {personID} gefunden werden");
                 }
 
                 Anschrift anschrift = _mapper.Map<Anschrift>(anschriftCreateDTO);
@@ -95,7 +95,7 @@ namespace Aufgabe_API.Controllers
 
                 var anschriftDTO = _mapper.Map<AnschriftDTO>(anschrift);
 
-                return Ok(anschriftDTO);
+                return CreatedAtAction(nameof(CreateAnschrift),anschriftDTO);
             }
             catch (Exception ex)
             {
