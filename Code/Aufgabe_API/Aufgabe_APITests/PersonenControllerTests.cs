@@ -60,7 +60,7 @@ namespace Aufgabe_APITests
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
 
-            Assert.Equal("Die PersonID muss größer als 0 sein", badRequest.Value);
+            Assert.Equal("Die Daten zur Namensaktualisierung fehlen", badRequest.Value);
 
         }
 
@@ -90,7 +90,7 @@ namespace Aufgabe_APITests
 
             var dto = new PersonUpdateNameDTO
             {
-                PersonID = 2,
+                PersonID = 1,
                 Name = "",
                 Vorname = "Merlin"
             };
@@ -110,7 +110,7 @@ namespace Aufgabe_APITests
 
             var dto = new PersonUpdateNameDTO
             {
-                PersonID = 2,
+                PersonID = 1,
                 Name = "Müller",
                 Vorname = ""
             };
@@ -136,7 +136,7 @@ namespace Aufgabe_APITests
 
             var result = await _controller.UpdatePersonName(personID, dto);
 
-            var notFound = Assert.IsType<BadRequestObjectResult>(result.Result);
+            var notFound = Assert.IsType<NotFoundObjectResult>(result.Result);
 
             Assert.Equal($"Es konnte keine Person mit der ID {personID} gefunden werden", notFound.Value);
         }
