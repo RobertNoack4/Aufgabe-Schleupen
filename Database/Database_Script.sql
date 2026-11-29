@@ -8,18 +8,18 @@ GO
 -- Personen Tabelle erzeugen
 CREATE TABLE Personen (
 	PersonID int IDENTITY(1,1) PRIMARY KEY,
-	Name varchar(255),
-	Vorname varchar(255),
-	Geburtsdatum date 
+	Name varchar(255) NOT NULL,
+	Vorname varchar(255) NOT NULL,
+	Geburtsdatum date  NOT NULL
 );
 
 --Anschrifts Tabelle erzeugen
 CREATE TABLE Anschrift(
 	AnschriftID int IDENTITY(1,1) PRIMARY KEY,
-	Postleitzahl varchar(15),
-	Ort varchar (255),
-	Straße varchar (255),
-	Hausnummer varchar (15),
+	Postleitzahl varchar(15) NOT NULL,
+	Ort varchar (255) NOT NULL,
+	Straße varchar (255) NOT NULL,
+	Hausnummer varchar (15) NOT NULL,
 	PersonID int NOT NULL,
 
 	CONSTRAINT fk_anschrift_personen
@@ -31,7 +31,7 @@ CREATE TABLE Anschrift(
 --Telefonverbindungs Tabelle erzeugen
 CREATE TABLE Telefonverbindung(
 	TelefonverbindungsID int IDENTITY(1,1) PRIMARY KEY,
-	Nummer varchar(20),
+	Nummer varchar(20) NOT NULL,
 	PersonID int NOT NULL,
 
 	CONSTRAINT fk_telfonverbindung_personen
@@ -141,7 +141,9 @@ WHERE SUBSTRING(Nummer, 1, 1) != '0' AND SUBSTRING(Nummer, 1, 1) != '+';
 -- Spalte hinzufügen für Uppercase Vor- und Nachname
 ALTER TABLE Personen
 ADD Name_Groß varchar(510)
+GO
 
 -- Spalte für Uppercase Vor- und Nachname befüllen
 UPDATE Personen
 SET Name_Groß = Concat(UPPER(Vorname), ' ', UPPER(Name))
+GO
