@@ -54,9 +54,19 @@ namespace Aufgabe_API.Controllers
         {
             try
             {
+                if(telefonverbindungCreateDTO == null)
+                {
+                    return BadRequest("new telefonverbindungs data is required");
+                }
+
                 if (personID <= 0)
                 {
                     return BadRequest("ID must be greater than 0");
+                }
+
+                if(String.IsNullOrEmpty(telefonverbindungCreateDTO.Nummer))
+                {
+                    return BadRequest("Nummer can not be empty");
                 }
 
                 var person = await _dbContext.Personen.FirstOrDefaultAsync(x => x.PersonID == personID);

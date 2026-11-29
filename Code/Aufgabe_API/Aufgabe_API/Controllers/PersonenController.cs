@@ -101,12 +101,22 @@ namespace Aufgabe_API.Controllers
             {
                 if (personUpdateNameDTO == null)
                 {
-                    return BadRequest("New Person Data is required");
+                    return BadRequest("New Person data is required");
                 }
 
                 if (personUpdateNameDTO.PersonID != id)
                 {
                     return BadRequest("PersonID in URL and PersonID in Data need to match");
+                }
+
+                if (String.IsNullOrEmpty(personUpdateNameDTO.Name))
+                {
+                    return BadRequest("New Name can not be empty");
+                }
+
+                if (String.IsNullOrEmpty(personUpdateNameDTO.Vorname))
+                {
+                    return BadRequest("New Vorname can not be empty");
                 }
 
                 var person = await _dbContext.Personen.FirstOrDefaultAsync(x => x.PersonID == id);

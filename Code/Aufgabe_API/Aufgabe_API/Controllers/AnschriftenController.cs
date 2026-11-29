@@ -58,6 +58,31 @@ namespace Aufgabe_API.Controllers
                     return BadRequest("ID must be greater than 0");
                 }
 
+                if(anschriftCreateDTO == null)
+                {
+                    return BadRequest("new Anschriften data is required");
+                }
+
+                if(String.IsNullOrEmpty(anschriftCreateDTO.Straße))
+                {
+                    return BadRequest("Straße can not be empty");
+                }
+
+                if(String.IsNullOrEmpty(anschriftCreateDTO.Hausnummer))
+                {
+                    return BadRequest("Hausnummer can not be empty");
+                }
+
+                if(String.IsNullOrEmpty(anschriftCreateDTO.Ort))
+                {
+                    return BadRequest("Ort can not be empty");
+                }
+
+                if(String.IsNullOrEmpty(anschriftCreateDTO.Postleitzahl))
+                {
+                    return BadRequest("Postleitzahl can not be empty");
+                }
+
                 var person = await _dbContext.Personen.FirstOrDefaultAsync(x => x.PersonID == personID);
                 if (person == null)
                 {

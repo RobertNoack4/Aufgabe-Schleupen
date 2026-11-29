@@ -25,8 +25,12 @@ namespace Aufgabe_WinForm.Views
             var name = this.nameTxb.Text;
             var vorname = this.vornameTxb.Text;
 
-            await _controller.UpdatePersonNameAsync(name, vorname);
-            this.Close();
+            var result = await _controller.UpdatePersonNameAsync(name, vorname);
+
+            if(result != null)
+            {
+                this.Close();
+            }
         }
     }
 }

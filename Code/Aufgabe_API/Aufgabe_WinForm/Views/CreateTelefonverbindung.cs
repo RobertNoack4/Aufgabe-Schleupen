@@ -21,8 +21,12 @@ namespace Aufgabe_WinForm.Views
         {
             var nummer = telefonverbindungTbx.Text;
 
-            await _controller.CreateTelefonverbindungAsync(nummer);
-            this.Close();
+            var result = await _controller.CreateTelefonverbindungAsync(nummer);
+
+            if(result != null)
+            {
+                this.Close();
+            }
         }
     }
 }

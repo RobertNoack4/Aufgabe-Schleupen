@@ -24,8 +24,12 @@ namespace Aufgabe_WinForm.Views
             var strasse = strasseTbx.Text;
             var hausnummer = hausnummerTbx.Text;
 
-            await _controller.CreateAnschriftAsync(postleitzahl, ort, strasse, hausnummer);
-            this.Close();
+            var result = await _controller.CreateAnschriftAsync(postleitzahl, ort, strasse, hausnummer);
+
+            if(result != null)
+            {
+                this.Close();
+            }
         }
     }
 }
