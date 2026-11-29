@@ -28,11 +28,6 @@ namespace Aufgabe_API.Controllers
         {
             try
             {
-                if (personID <= 0)
-                {
-                    return BadRequest("PersonID must be greater than 0");
-                }
-
                 var anschriften = await _dbContext.Anschrift.Where(x => x.PersonID == personID).ToListAsync();
                 var dtoResponse = _mapper.Map<List<AnschriftDTO>>(anschriften);
 
@@ -53,40 +48,35 @@ namespace Aufgabe_API.Controllers
         {
             try
             {
-                if (personID <= 0)
-                {
-                    return BadRequest("ID must be greater than 0");
-                }
-
                 if(anschriftCreateDTO == null)
                 {
-                    return BadRequest("new Anschriften data is required");
+                    return BadRequest("Die Daten zur Anschriftenerstellung fehlen.");
                 }
 
                 if(String.IsNullOrEmpty(anschriftCreateDTO.Straße))
                 {
-                    return BadRequest("Straße can not be empty");
+                    return BadRequest("Das Feld Straße darf nicht leer sein");
                 }
 
                 if(String.IsNullOrEmpty(anschriftCreateDTO.Hausnummer))
                 {
-                    return BadRequest("Hausnummer can not be empty");
+                    return BadRequest("Das Feld Hausnummer darf nicht leer sein");
                 }
 
                 if(String.IsNullOrEmpty(anschriftCreateDTO.Ort))
                 {
-                    return BadRequest("Ort can not be empty");
+                    return BadRequest("Das Feld Ort darf nicht leer sein");
                 }
 
                 if(String.IsNullOrEmpty(anschriftCreateDTO.Postleitzahl))
                 {
-                    return BadRequest("Postleitzahl can not be empty");
+                    return BadRequest("Das Feld Postleitzahl darf nicht leer sein");
                 }
 
                 var person = await _dbContext.Personen.FirstOrDefaultAsync(x => x.PersonID == personID);
                 if (person == null)
                 {
-                    return NotFound($"No Person found with ID {personID}");
+                    return NotFound($"Es konnte keine Person mit der ID {id} gefunden werden");
                 }
 
                 Anschrift anschrift = _mapper.Map<Anschrift>(anschriftCreateDTO);
@@ -112,7 +102,7 @@ namespace Aufgabe_API.Controllers
 
                 if (anschrift == null)
                 {
-                    return NotFound($"No Anschrift found with ID {id}");
+                    return NotFound($"Es konnte keine Anschrift mit der ID {id} gefunden werden");
                 }
 
                 _dbContext.Anschrift.Remove(anschrift);

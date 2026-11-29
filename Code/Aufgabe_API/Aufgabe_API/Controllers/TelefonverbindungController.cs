@@ -29,11 +29,6 @@ namespace Aufgabe_API.Controllers
         {
             try
             {
-                if (personID <= 0)
-                {
-                    return BadRequest("PersonID must be greater than 0");
-                }
-
                 var telefonverbindungen = await _dbContext.Telefonverbindung.Where(x => x.PersonID == personID).ToListAsync();
                 var dtoResponse = _mapper.Map<List<TelefonverbindungDTO>>(telefonverbindungen);
 
@@ -56,23 +51,18 @@ namespace Aufgabe_API.Controllers
             {
                 if(telefonverbindungCreateDTO == null)
                 {
-                    return BadRequest("new telefonverbindungs data is required");
-                }
-
-                if (personID <= 0)
-                {
-                    return BadRequest("ID must be greater than 0");
+                    return BadRequest("Die Daten zur Telefonverbindungserstellung fehlen");
                 }
 
                 if(String.IsNullOrEmpty(telefonverbindungCreateDTO.Nummer))
                 {
-                    return BadRequest("Nummer can not be empty");
+                    return BadRequest("Das Feld Nummer darf nicht leer sein");
                 }
 
                 var person = await _dbContext.Personen.FirstOrDefaultAsync(x => x.PersonID == personID);
                 if (person == null)
                 {
-                    return NotFound($"No Person found with ID {personID}");
+                    return NotFound($"Es konnte keine Person mit der ID {id} gefunden werden");
                 }
 
                 Telefonverbindung telefonverbindung = _mapper.Map<Telefonverbindung>(telefonverbindungCreateDTO);
@@ -98,7 +88,7 @@ namespace Aufgabe_API.Controllers
 
                 if (telefonverbindung == null)
                 {
-                    return NotFound($"No Telefonverbindung found with ID {id}");
+                    return NotFound($"Es konnte keine Telefonverbindung mit der ID {id} gefunden werden");
                 }
 
                 _dbContext.Telefonverbindung.Remove(telefonverbindung);

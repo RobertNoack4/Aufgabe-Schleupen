@@ -48,7 +48,7 @@ namespace Aufgabe_API.Controllers
 
                 if(personen == null || personen.Count < 1)
                 {
-                    return NotFound($"No Person found matching {name}");
+                    return NotFound($"Es konnte keine Person gefunden werden deren Name {name} enthält");
                 }
 
                 var dtoResponse = _mapper.Map<List<PersonPartialDTO>>(personen);
@@ -69,15 +69,10 @@ namespace Aufgabe_API.Controllers
         {
             try
             {
-                if (id <= 0)
-                {
-                    return BadRequest("ID must be greater than 0");
-                }
-
                 var person = await _dbContext.Personen.FirstOrDefaultAsync(x => x.PersonID == id);
                 if (person == null)
                 {
-                    return NotFound($"No Person found with ID {id}");
+                    return NotFound($"Es konnte keine Person mit der ID {id} gefunden werden");
                 }
 
                 var dtoResponse = _mapper.Map<PersonCompleteDTO>(person);
@@ -101,29 +96,29 @@ namespace Aufgabe_API.Controllers
             {
                 if (personUpdateNameDTO == null)
                 {
-                    return BadRequest("New Person data is required");
+                    return BadRequest("Die Daten zur Namensaktualisierung fehlen.");
                 }
 
                 if (personUpdateNameDTO.PersonID != id)
                 {
-                    return BadRequest("PersonID in URL and PersonID in Data need to match");
+                    return BadRequest("Die PersonID in der URL und die PersonID in den Daten sind nicht gleich");
                 }
 
                 if (String.IsNullOrEmpty(personUpdateNameDTO.Name))
                 {
-                    return BadRequest("New Name can not be empty");
+                    return BadRequest("Der neue Name darf nicht leer sein");
                 }
 
                 if (String.IsNullOrEmpty(personUpdateNameDTO.Vorname))
                 {
-                    return BadRequest("New Vorname can not be empty");
+                    return BadRequest("Der neue Vorname darf nicht leer sein");
                 }
 
                 var person = await _dbContext.Personen.FirstOrDefaultAsync(x => x.PersonID == id);
 
                 if (person == null)
                 {
-                    return NotFound($"No Person with PersonID {id} has been found");
+                    return NotFound($"Es konnte keine Person mit der ID {id} gefunden werden");
                 }
 
                 person.Name = personUpdateNameDTO.Name;
