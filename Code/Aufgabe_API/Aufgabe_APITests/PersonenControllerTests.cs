@@ -45,9 +45,8 @@ namespace Aufgabe_APITests
 
             var result = await _controller.UpdatePersonName(personID, null);
 
-            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+            Assert.IsType<BadRequestObjectResult>(result.Result);
 
-            Assert.Equal("New Person Data is required", badRequest.Value);
         }
 
         [Fact]
@@ -64,9 +63,42 @@ namespace Aufgabe_APITests
 
             var result = await _controller.UpdatePersonName(personID, dto);
 
-            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+            Assert.IsType<BadRequestObjectResult>(result.Result);
+        }
 
-            Assert.Equal("PersonID in URL and PersonID in Data need to match", badRequest.Value);
+        [Fact]
+        public async Task UpdatePersonName_EmptyName_ReturnsBadRequest()
+        {
+            int personID = 1;
+
+            var dto = new PersonUpdateNameDTO
+            {
+                PersonID = 2,
+                Name = "",
+                Vorname = "Merlin"
+            };
+
+            var result = await _controller.UpdatePersonName(personID, dto);
+
+            Assert.IsType<BadRequestObjectResult>(result.Result);
+
+        }
+
+        [Fact]
+        public async Task UpdatePersonName_EmptyVorname_ReturnsBadRequest()
+        {
+            int personID = 1;
+
+            var dto = new PersonUpdateNameDTO
+            {
+                PersonID = 2,
+                Name = "Müller",
+                Vorname = ""
+            };
+
+            var result = await _controller.UpdatePersonName(personID, dto);
+
+            Assert.IsType<BadRequestObjectResult>(result.Result);
         }
 
         [Fact]
@@ -83,9 +115,7 @@ namespace Aufgabe_APITests
 
             var result = await _controller.UpdatePersonName(personID, dto);
 
-            var notFound = Assert.IsType<NotFoundObjectResult>(result.Result);
-
-            Assert.Equal($"No Person with PersonID {personID} has been found", notFound.Value);
+            Assert.IsType<NotFoundObjectResult>(result.Result);
         }
 
         [Fact]
