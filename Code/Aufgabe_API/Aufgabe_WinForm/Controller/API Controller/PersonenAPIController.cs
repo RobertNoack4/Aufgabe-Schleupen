@@ -39,7 +39,7 @@ namespace Aufgabe_WinForm.Controller
             }
             catch (HttpRequestException ex)
             {
-                if(ex.StatusCode != System.Net.HttpStatusCode.NotFound)
+                if (ex.StatusCode != System.Net.HttpStatusCode.NotFound)
                 {
                     ErrorMessageHelper.ShowErrorMessage(ex.Message);
                 }
