@@ -29,6 +29,11 @@ namespace Aufgabe_API.Controllers
         {
             try
             {
+                if (personID <= 0)
+                {
+                    return BadRequest("Die PersonID muss größer als 0 sein");
+                }
+
                 var telefonverbindungen = await _dbContext.Telefonverbindung.Where(x => x.PersonID == personID).ToListAsync();
                 var dtoResponse = _mapper.Map<List<TelefonverbindungDTO>>(telefonverbindungen);
 
@@ -54,7 +59,12 @@ namespace Aufgabe_API.Controllers
                     return BadRequest("Die Daten zur Telefonverbindungserstellung fehlen");
                 }
 
-                if(String.IsNullOrEmpty(telefonverbindungCreateDTO.Nummer))
+                if (personID <= 0)
+                {
+                    return BadRequest("Die PersonID muss größer als 0 sein");
+                }
+
+                if (String.IsNullOrEmpty(telefonverbindungCreateDTO.Nummer))
                 {
                     return BadRequest("Das Feld Nummer darf nicht leer sein");
                 }
@@ -62,7 +72,7 @@ namespace Aufgabe_API.Controllers
                 var person = await _dbContext.Personen.FirstOrDefaultAsync(x => x.PersonID == personID);
                 if (person == null)
                 {
-                    return NotFound($"Es konnte keine Person mit der ID {id} gefunden werden");
+                    return NotFound($"Es konnte keine Person mit der ID {personID} gefunden werden");
                 }
 
                 Telefonverbindung telefonverbindung = _mapper.Map<Telefonverbindung>(telefonverbindungCreateDTO);
@@ -84,6 +94,11 @@ namespace Aufgabe_API.Controllers
         {
             try
             {
+                if (id <= 0)
+                {
+                    return BadRequest("Die TelefonverbindungID muss größer als 0 sein");
+                }
+
                 var telefonverbindung = await _dbContext.Telefonverbindung.FirstOrDefaultAsync(x => x.TelefonverbindungsID == id);
 
                 if (telefonverbindung == null)

@@ -45,7 +45,22 @@ namespace Aufgabe_APITests
 
             var result = await _controller.UpdatePersonName(personID, null);
 
-            Assert.IsType<BadRequestObjectResult>(result.Result);
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+
+            Assert.Equal("Die Daten zur Namensaktualisierung fehlen", badRequest.Value);
+
+        }
+
+        [Fact]
+        public async Task UpdatePersonName_PersonIDLessThanOne_ReturnsBadRequest()
+        {
+            int personID = 0;
+
+            var result = await _controller.UpdatePersonName(personID, null);
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+
+            Assert.Equal("Die PersonID muss größer als 0 sein", badRequest.Value);
 
         }
 
@@ -63,7 +78,9 @@ namespace Aufgabe_APITests
 
             var result = await _controller.UpdatePersonName(personID, dto);
 
-            Assert.IsType<BadRequestObjectResult>(result.Result);
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+
+            Assert.Equal("Die PersonID in der URL und die PersonID in den Daten sind nicht gleich", badRequest.Value);
         }
 
         [Fact]
@@ -80,7 +97,9 @@ namespace Aufgabe_APITests
 
             var result = await _controller.UpdatePersonName(personID, dto);
 
-            Assert.IsType<BadRequestObjectResult>(result.Result);
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+
+            Assert.Equal("Der neue Name darf nicht leer sein", badRequest.Value);
 
         }
 
@@ -98,7 +117,9 @@ namespace Aufgabe_APITests
 
             var result = await _controller.UpdatePersonName(personID, dto);
 
-            Assert.IsType<BadRequestObjectResult>(result.Result);
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+
+            Assert.Equal("Der neue Vorname darf nicht leer sein", badRequest.Value);
         }
 
         [Fact]
@@ -115,7 +136,9 @@ namespace Aufgabe_APITests
 
             var result = await _controller.UpdatePersonName(personID, dto);
 
-            Assert.IsType<NotFoundObjectResult>(result.Result);
+            var notFound = Assert.IsType<BadRequestObjectResult>(result.Result);
+
+            Assert.Equal($"Es konnte keine Person mit der ID {personID} gefunden werden", notFound.Value);
         }
 
         [Fact]

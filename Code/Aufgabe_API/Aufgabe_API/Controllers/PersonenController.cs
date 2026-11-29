@@ -1,4 +1,5 @@
 ﻿using Aufgabe_API.Data;
+using Aufgabe_API.Model;
 using Aufgabe_DTO.Person;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
@@ -69,6 +70,11 @@ namespace Aufgabe_API.Controllers
         {
             try
             {
+                if (id <= 0)
+                {
+                    return BadRequest("Die PersonID muss größer als 0 sein");
+                }
+
                 var person = await _dbContext.Personen.FirstOrDefaultAsync(x => x.PersonID == id);
                 if (person == null)
                 {
@@ -96,7 +102,12 @@ namespace Aufgabe_API.Controllers
             {
                 if (personUpdateNameDTO == null)
                 {
-                    return BadRequest("Die Daten zur Namensaktualisierung fehlen.");
+                    return BadRequest("Die Daten zur Namensaktualisierung fehlen");
+                }
+
+                if (id <= 0)
+                {
+                    return BadRequest("Die PersonID muss größer als 0 sein");
                 }
 
                 if (personUpdateNameDTO.PersonID != id)

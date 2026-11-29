@@ -28,6 +28,11 @@ namespace Aufgabe_API.Controllers
         {
             try
             {
+                if (personID <= 0)
+                {
+                    return BadRequest("Die PersonID muss größer als 0 sein");
+                }
+
                 var anschriften = await _dbContext.Anschrift.Where(x => x.PersonID == personID).ToListAsync();
                 var dtoResponse = _mapper.Map<List<AnschriftDTO>>(anschriften);
 
@@ -48,9 +53,14 @@ namespace Aufgabe_API.Controllers
         {
             try
             {
-                if(anschriftCreateDTO == null)
+                if (personID <= 0)
                 {
-                    return BadRequest("Die Daten zur Anschriftenerstellung fehlen.");
+                    return BadRequest("Die PersonID muss größer als 0 sein");
+                }
+
+                if (anschriftCreateDTO == null)
+                {
+                    return BadRequest("Die Daten zur Anschriftenerstellung fehlen");
                 }
 
                 if(String.IsNullOrEmpty(anschriftCreateDTO.Straße))
@@ -98,6 +108,11 @@ namespace Aufgabe_API.Controllers
         {
             try
             {
+                if (id <= 0)
+                {
+                    return BadRequest("Die AnschriftID muss größer als 0 sein");
+                }
+
                 var anschrift = await _dbContext.Anschrift.FirstOrDefaultAsync(x => x.AnschriftID == id);
 
                 if (anschrift == null)
